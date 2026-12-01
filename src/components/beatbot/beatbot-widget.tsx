@@ -390,6 +390,8 @@ export function BeatBotWidget() {
   const dock: Corner = earthlings && !narrow ? "br" : "bl";
   const landingSheet = earthlings && narrow && !slim;
 
+  if (pathname.startsWith("/hq")) return null;
+
   if (dismissed) {
     return (
       <div

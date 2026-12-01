@@ -2,7 +2,7 @@
 
 **Privacy First**: No accounts, no servers, no data collection. Your projects are stored locally and never leave your device.
 
-A standalone companion powered by [SpaceBar.Music](https://www.spacebar.music). The canonical site is [earthlingsmusic.com](https://earthlingsmusic.com): `/` is the Earthlings Music landing page and `/builder` is the Metadata Builder. [emgbuilder.spacebar.music](https://emgbuilder.spacebar.music) is the same deployment, and its `/` permanently redirects to `/builder`. The main SpaceBar site stays a separate app. This builder links back to it and does not share a backend or API keys.
+A standalone companion powered by [SpaceBar.Music](https://www.spacebar.music). The canonical site is [earthlingsmusic.com](https://earthlingsmusic.com): `/` is the Earthlings Music landing page and `/builder` is the Metadata Builder. [emgbuilder.spacebar.music](https://emgbuilder.spacebar.music) is the same deployment, and its `/` permanently redirects to `/builder`. The builder stays client-side and does not share API keys. `/hq` is a closed-beta listening room on the SpaceBar Music project. It is unlisted, `noindex`, and documented in [docs/hq.md](docs/hq.md).
 
 ## Overview
 

@@ -5,6 +5,30 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const SITE_URL = "https://earthlingsmusic.com";
+const SUPABASE_ORIGIN = "https://pzihslqmzutcyxhhchsm.supabase.co";
+const SUPABASE_REALTIME = "wss://pzihslqmzutcyxhhchsm.supabase.co";
+
+/** Hosts from optional HQ asset and stream URLs, so CSP can allow them at build time. */
+function hqExtraOrigins() {
+  const keys = [
+    "NEXT_PUBLIC_HQ_STREAM_URL",
+    "NEXT_PUBLIC_HQ_ROOM_GLTF",
+    "NEXT_PUBLIC_HQ_BOOMBOX_GLTF",
+    "NEXT_PUBLIC_HQ_BASIS_PATH",
+  ];
+  const origins = new Set();
+  for (const key of keys) {
+    const value = process.env[key];
+    if (!value) continue;
+    try {
+      const url = new URL(value);
+      if (url.protocol === "https:") origins.add(url.origin);
+    } catch {
+      // Ignore values that are not absolute URLs.
+    }
+  }
+  return [...origins];
+}
 const WWW_HOST = "www.earthlingsmusic.com";
 /** Same deployment. Keep in sync with `BUILDER_HOST` in `src/lib/site.ts`. */
 const BUILDER_HOST = "emgbuilder.spacebar.music";
@@ -88,12 +112,17 @@ function contentSecurityPolicy({ toolbar = false } = {}) {
     .filter(Boolean)
     .join(" ");
 
+  const hqOrigins = hqExtraOrigins().join(" ");
   const connectSrc = [
     "'self'",
     "blob:",
     "https://api.pinata.cloud",
     "https://api.web3.storage",
     "https://vitals.vercel-insights.com",
+    SUPABASE_ORIGIN,
+    SUPABASE_REALTIME,
+    "https://ipfs.io",
+    hqOrigins,
     toolbar ? "https://vercel.live wss://ws-us3.pusher.com" : "",
   ]
     .filter(Boolean)
@@ -106,7 +135,7 @@ function contentSecurityPolicy({ toolbar = false } = {}) {
     `img-src ${imgSrc}`,
     `font-src ${fontSrc}`,
     `connect-src ${connectSrc}`,
-    "media-src 'self' blob: data:",
+    `media-src 'self' blob: data: ${SUPABASE_ORIGIN} https://ipfs.io ${hqOrigins}`,
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",
