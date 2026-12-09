@@ -130,11 +130,77 @@ export const CHAIN_CHIPS = [
 ] as const;
 
 export const NAV_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#crew", label: "The Crew" },
-  { href: "#builder", label: "Metadata Builder" },
-  { href: "#community", label: "Community" },
+  { href: "/#about", label: "About" },
+  { href: "/#crew", label: "The Crew" },
+  { href: "/collections", label: "Collections" },
+  { href: "/#builder", label: "Metadata Builder" },
+  { href: "/#community", label: "Community" },
 ] as const;
+
+/**
+ * Afterlife OG counts, checked against the collection inventory.
+ * 210 pieces are in collectors' hands, 165 are still buried, 375 total.
+ * Tier totals are Common 181, Earthling 19, OG 12, and XRP 2.
+ * The instrumental companion is 211 pieces.
+ */
+export const AFTERLIFE_TOTAL = 375;
+export const AFTERLIFE_UNEARTHED = 210;
+export const AFTERLIFE_BURIED = 165;
+
+export const AFTERLIFE_CREDIT =
+  "Earthlings Music – “Afterlife OG” feat. Eminem & Dope Knife";
+
+export const XRP_CAFE_ART_URL = "https://xrp.cafe/collection/afterlifeog";
+export const XRP_CAFE_INSTRUMENTAL_URL =
+  "https://xrp.cafe/collection/afterlifeoginstrumental";
+
+export const AFTERLIFE_THUMBS = [
+  { token: "343", src: "/landing/afterlife/sleeve-343.webp" },
+  { token: "152", src: "/landing/afterlife/sleeve-152.webp" },
+  { token: "177", src: "/landing/afterlife/sleeve-177.webp" },
+  { token: "272", src: "/landing/afterlife/sleeve-272.webp" },
+  { token: "341", src: "/landing/afterlife/sleeve-341.webp" },
+  { token: "323", src: "/landing/afterlife/sleeve-323.webp" },
+] as const;
+
+export const AFTERLIFE_TIERS = [
+  {
+    id: "common",
+    label: "Common",
+    count: 181,
+    src: "/landing/afterlife/sleeve-341.webp",
+    token: "341",
+  },
+  {
+    id: "earthling",
+    label: "Earthling",
+    count: 19,
+    src: "/landing/afterlife/sleeve-323.webp",
+    token: "323",
+  },
+  {
+    id: "og",
+    label: "OG",
+    count: 12,
+    src: "/landing/afterlife/sleeve-152.webp",
+    token: "152",
+  },
+  {
+    id: "xrp",
+    label: "XRP",
+    count: 2,
+    src: "/landing/afterlife/sleeve-272.webp",
+    token: "272",
+  },
+] as const;
+
+export const AFTERLIFE_INSTRUMENTAL = {
+  name: "Afterlife OG: The Instrumental",
+  pieces: 211,
+  src: "/landing/afterlife/instrumental-343.webp",
+  width: 640,
+  height: 640,
+} as const;
 
 export const SOCIAL_LINKS = [
   { href: X_URL, label: "X" },

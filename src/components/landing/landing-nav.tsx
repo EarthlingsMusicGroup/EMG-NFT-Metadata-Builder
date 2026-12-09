@@ -2,12 +2,25 @@
 
 import { E_LOGO, NAV_LINKS } from "@/components/landing/content";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
-const linkClass =
-  "inline-flex min-h-11 items-center rounded-md px-1 text-sm font-semibold text-[#E6DFD3] hover:text-white focus-visible:outline-none";
+function linkClass(href: string, pathname: string) {
+  const active = href === pathname;
+  return `inline-flex min-h-11 items-center rounded-md px-1 text-sm font-semibold focus-visible:outline-none ${
+    active ? "text-[#F4A63A] hover:text-[#FFC15E]" : "text-[#E6DFD3] hover:text-white"
+  }`;
+}
+
+function mobileLinkClass(href: string, pathname: string) {
+  const active = href === pathname;
+  return `inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold hover:bg-white/5 hover:text-white ${
+    active ? "text-[#F4A63A]" : "text-[#E6DFD3]"
+  }`;
+}
 
 export function LandingNav() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -67,11 +80,17 @@ export function LandingNav() {
         </Link>
 
         <nav aria-label="Page" className="hidden items-center gap-[30px] min-[900px]:flex">
-          {NAV_LINKS.map((item) => (
-            <a key={item.href} href={item.href} className={linkClass}>
-              {item.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((item) =>
+            item.href.startsWith("/#") ? (
+              <a key={item.href} href={item.href} className={linkClass(item.href, pathname)}>
+                {item.label}
+              </a>
+            ) : (
+              <Link key={item.href} href={item.href} className={linkClass(item.href, pathname)}>
+                {item.label}
+              </Link>
+            ),
+          )}
           <Link
             href="/builder"
             className="inline-flex min-h-11 items-center rounded-[10px] bg-[#F4A63A] px-[18px] text-sm font-bold text-[#16120B] hover:bg-[#FFC15E] active:bg-[#E0942E]"
@@ -104,16 +123,27 @@ export function LandingNav() {
           className="mx-5 mt-3 rounded-2xl border border-[#2A2B30] bg-[#121315]/95 p-3 shadow-[0_18px_40px_rgba(0,0,0,0.45)] backdrop-blur-md min-[900px]:hidden"
         >
           <nav aria-label="Page" className="flex flex-col">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-[#E6DFD3] hover:bg-white/5 hover:text-white"
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((item) =>
+              item.href.startsWith("/#") ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={mobileLinkClass(item.href, pathname)}
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={mobileLinkClass(item.href, pathname)}
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
             <Link
               href="/builder"
               className="mt-2 inline-flex min-h-11 items-center justify-center rounded-[10px] bg-[#F4A63A] px-4 text-sm font-bold text-[#16120B] hover:bg-[#FFC15E] active:bg-[#E0942E]"
