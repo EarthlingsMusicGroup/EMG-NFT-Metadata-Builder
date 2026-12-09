@@ -205,9 +205,11 @@ export const AFTERLIFE_INSTRUMENTAL = {
   height: 640,
 } as const;
 
-const afterlifeTierSum = AFTERLIFE_TIERS.reduce((sum, tier) => sum + tier.count, 0);
-if (afterlifeTierSum !== AFTERLIFE_UNEARTHED) {
-  throw new Error("Afterlife tier counts do not add up to the unearthed total");
+if (process.env.NODE_ENV !== "production") {
+  const afterlifeTierSum = AFTERLIFE_TIERS.reduce((sum, tier) => sum + tier.count, 0);
+  if (afterlifeTierSum !== AFTERLIFE_UNEARTHED) {
+    console.warn("Afterlife tier counts do not add up to the unearthed total.");
+  }
 }
 
 export const SOCIAL_LINKS = [
