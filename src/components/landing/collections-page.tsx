@@ -74,7 +74,7 @@ export function CollectionsPage() {
 
             <article
               aria-labelledby="afterlife-og-title"
-              className="rounded-[28px] border border-[#2E3036] bg-[#17181C] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.35)] min-[900px]:p-8 min-[900px]:pt-9"
+              className="rounded-[28px] border border-[#2E3036] bg-[#17181C] p-4 shadow-[0_24px_60px_rgba(0,0,0,0.35)] min-[900px]:p-8 min-[900px]:pt-9"
             >
               <div className="grid items-center gap-8 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] min-[900px]:gap-6">
                 <div>
@@ -145,7 +145,7 @@ export function CollectionsPage() {
                   {AFTERLIFE_TIERS.map((tier) => (
                     <li
                       key={tier.id}
-                      className="flex items-center gap-3 rounded-2xl border border-[#2A2B30] bg-[#101114] px-3 py-3"
+                      className="flex min-w-0 items-center gap-2 rounded-2xl border border-[#2A2B30] bg-[#101114] px-3 py-2.5 min-[900px]:gap-3 min-[900px]:px-3.5 min-[900px]:py-3"
                     >
                       <img
                         src={tier.src}
@@ -154,10 +154,10 @@ export function CollectionsPage() {
                         height={192}
                         loading="lazy"
                         decoding="async"
-                        className="h-12 w-12 shrink-0 rounded-lg object-cover min-[900px]:h-14 min-[900px]:w-14"
+                        className="h-8 w-8 shrink-0 rounded-lg object-cover min-[360px]:h-9 min-[360px]:w-9 min-[900px]:h-14 min-[900px]:w-14"
                       />
-                      <span>
-                        <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#9C958A]">
+                      <span className="min-w-0 pr-0.5">
+                        <span className="block text-[9px] font-semibold uppercase leading-tight tracking-normal text-[#9C958A] min-[360px]:text-[10px] min-[900px]:text-[11px] min-[900px]:tracking-[0.12em]">
                           {tier.label}
                         </span>
                         <span className="mt-1 block font-display text-[26px] font-bold leading-none tabular-nums text-[#F4A63A] min-[900px]:text-[30px]">
@@ -204,6 +204,9 @@ export function CollectionsPage() {
                   </span>
                   <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9C958A]">
                     Pieces
+                  </span>
+                  <span className="mt-0.5 block text-[11px] tabular-nums text-[#8E877C]">
+                    of {numberFormat.format(AFTERLIFE_INSTRUMENTAL.total)}
                   </span>
                 </p>
                 <CafeLink href={XRP_CAFE_INSTRUMENTAL_URL} variant="ghost" />

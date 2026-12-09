@@ -140,8 +140,10 @@ export const NAV_LINKS = [
 /**
  * Afterlife OG counts, checked against the collection inventory.
  * 210 pieces are in collectors' hands, 165 are still buried, 375 total.
- * Tier totals are Common 181, Earthling 19, OG 12, and XRP 2.
- * The instrumental companion is 211 pieces.
+ * Tiers among those 210: Common 177, Earthling 19, OG 12, XRP 2.
+ * Four other Common pieces are not in collectors' hands, so they are
+ * not part of this breakdown.
+ * The instrumental companion shows 211 of 375.
  */
 export const AFTERLIFE_TOTAL = 375;
 export const AFTERLIFE_UNEARTHED = 210;
@@ -158,7 +160,7 @@ export const AFTERLIFE_THUMBS = [
   { token: "343", src: "/landing/afterlife/sleeve-343.webp" },
   { token: "152", src: "/landing/afterlife/sleeve-152.webp" },
   { token: "177", src: "/landing/afterlife/sleeve-177.webp" },
-  { token: "272", src: "/landing/afterlife/sleeve-272.webp" },
+  { token: "034", src: "/landing/afterlife/sleeve-034.webp" },
   { token: "341", src: "/landing/afterlife/sleeve-341.webp" },
   { token: "323", src: "/landing/afterlife/sleeve-323.webp" },
 ] as const;
@@ -167,7 +169,7 @@ export const AFTERLIFE_TIERS = [
   {
     id: "common",
     label: "Common",
-    count: 181,
+    count: 177,
     src: "/landing/afterlife/sleeve-341.webp",
     token: "341",
   },
@@ -197,10 +199,16 @@ export const AFTERLIFE_TIERS = [
 export const AFTERLIFE_INSTRUMENTAL = {
   name: "Afterlife OG: The Instrumental",
   pieces: 211,
+  total: AFTERLIFE_TOTAL,
   src: "/landing/afterlife/instrumental-343.webp",
   width: 640,
   height: 640,
 } as const;
+
+const afterlifeTierSum = AFTERLIFE_TIERS.reduce((sum, tier) => sum + tier.count, 0);
+if (afterlifeTierSum !== AFTERLIFE_UNEARTHED) {
+  throw new Error("Afterlife tier counts do not add up to the unearthed total");
+}
 
 export const SOCIAL_LINKS = [
   { href: X_URL, label: "X" },
