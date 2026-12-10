@@ -1,4 +1,11 @@
+"use client";
+
 import { E_LOGO, INSTAGRAM_URL, SPACEBAR_LOGO, SPACEBAR_URL, X_URL } from "@/components/landing/content";
+import { usePathname } from "next/navigation";
+
+function isMetadataBuilderPath(pathname: string) {
+  return pathname === "/builder" || pathname.startsWith("/builder/");
+}
 
 function XLogo() {
   return (
@@ -52,6 +59,9 @@ export function SocialNav({ label, className = "" }: { label: string; className?
 const wrap = "mx-auto w-full max-w-[1200px] px-5 min-[900px]:px-8";
 
 export function LandingFooter() {
+  const pathname = usePathname();
+  const showBuiltWith = isMetadataBuilderPath(pathname);
+
   return (
     <footer className="border-t border-[#4B4A54] bg-black px-0 pb-28 pt-[46px] min-[900px]:pb-[54px]">
       <div className={`${wrap} flex flex-col items-start justify-between gap-8 min-[900px]:flex-row min-[900px]:items-center`}>
@@ -68,7 +78,7 @@ export function LandingFooter() {
               EARTHLINGS MUSIC GROUP
             </p>
             <p className="text-[13px] text-[#C4BBAE]">
-              A Web3 community driven by artists
+              A Music community driven by artists
             </p>
           </div>
         </div>
@@ -89,7 +99,9 @@ export function LandingFooter() {
             />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <p>Built with Next.js · stored locally in your browser</p>
+          {showBuiltWith ? (
+            <p>Built with Next.js · stored locally in your browser</p>
+          ) : null}
           <SocialNav
             label="Footer social"
             className="min-[900px]:justify-end"

@@ -2,6 +2,7 @@
 
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { ExternalLink, Github } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 interface LinkItem {
   label: string;
@@ -141,6 +142,10 @@ function FooterSection({ title, links }: LinkSection) {
 }
 
 export function Footer() {
+  const pathname = usePathname();
+  const showBuiltWith =
+    pathname === "/builder" || pathname.startsWith("/builder/");
+
   return (
     <footer className="relative mt-16 border-t border-border bg-card">
       <div
@@ -213,8 +218,14 @@ export function Footer() {
               >
                 Powered by SpaceBar.Music
               </a>
-              {" · "}
-              Built with Next.js, TypeScript, Tailwind CSS, and IndexedDB ·
+              {showBuiltWith ? (
+                <>
+                  {" · "}
+                  Built with Next.js, TypeScript, Tailwind CSS, and IndexedDB ·{" "}
+                </>
+              ) : (
+                " · "
+              )}
               13+ blockchains
             </p>
             <div className="flex items-center gap-4">
