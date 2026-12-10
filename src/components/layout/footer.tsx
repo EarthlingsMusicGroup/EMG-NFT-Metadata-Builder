@@ -143,8 +143,8 @@ function FooterSection({ title, links }: LinkSection) {
 
 export function Footer() {
   const pathname = usePathname();
-  const showBuiltWith =
-    pathname === "/builder" || pathname.startsWith("/builder/");
+  const path = pathname ?? "";
+  const showBuiltWith = path === "/builder" || path.startsWith("/builder/");
 
   return (
     <footer className="relative mt-16 border-t border-border bg-card">
