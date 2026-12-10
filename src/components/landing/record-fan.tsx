@@ -1,7 +1,7 @@
 const FAN = {
   src: "/landing/afterlife/record-fan.webp",
   width: 1320,
-  height: 1060,
+  height: 1096,
   alt: "Afterlife OG records #341, #323, and #177. Shrink-wrapped jackets with the vinyl slid out.",
 } as const;
 
