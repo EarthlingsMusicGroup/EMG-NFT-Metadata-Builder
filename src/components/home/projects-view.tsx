@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { BuilderStats } from "./builder-stats";
 import { ProjectsGrid } from "./projects-grid";
 import { ProjectsHeader } from "./projects-header";
 
@@ -56,6 +57,9 @@ export function ProjectsView({
         fileInputRef={fileInputRef as React.RefObject<HTMLInputElement>}
         onFileChange={handleFileInputChange}
       />
+      <div className="mb-8">
+        <BuilderStats />
+      </div>
       <ProjectsGrid
         projects={projects}
         onDuplicate={onDuplicate}

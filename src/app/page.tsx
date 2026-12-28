@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   keywords: [
     "Earthlings Music",
     "Earthlings Music Group",
-    "Metadata Builder",
+    "Earthlings HQ",
+    "Interactive Music Community",
     "artists",
     "Genesis Collection",
     "SpaceBar",

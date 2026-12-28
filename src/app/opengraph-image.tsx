@@ -58,7 +58,7 @@ export default async function OpenGraphImage() {
             </div>
           </div>
           <div style={{ fontSize: 22, color: "#A8A196" }}>
-            Fully open source · 13+ chains · local and private
+            Original music · Genesis crew · Earthlings HQ (Closed Beta)
           </div>
         </div>
         <div

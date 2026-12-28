@@ -1,6 +1,6 @@
 "use client";
 
-import { E_LOGO, NAV_LINKS } from "@/components/landing/content";
+import { E_LOGO, HQ_URL, NAV_LINKS } from "@/components/landing/content";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -91,12 +91,12 @@ export function LandingNav() {
               </Link>
             ),
           )}
-          <Link
-            href="/builder"
+          <a
+            href={HQ_URL}
             className="inline-flex min-h-11 items-center rounded-[10px] bg-[#F4A63A] px-[18px] text-sm font-bold text-[#16120B] hover:bg-[#FFC15E] active:bg-[#E0942E]"
           >
-            Open the Builder
-          </Link>
+            Enter HQ
+          </a>
         </nav>
 
         <button
@@ -144,13 +144,13 @@ export function LandingNav() {
                 </Link>
               ),
             )}
-            <Link
-              href="/builder"
+            <a
+              href={HQ_URL}
               className="mt-2 inline-flex min-h-11 items-center justify-center rounded-[10px] bg-[#F4A63A] px-4 text-sm font-bold text-[#16120B] hover:bg-[#FFC15E] active:bg-[#E0942E]"
               onClick={() => setOpen(false)}
             >
-              Open the Builder
-            </Link>
+              Enter HQ
+            </a>
           </nav>
         </div>
       ) : null}
