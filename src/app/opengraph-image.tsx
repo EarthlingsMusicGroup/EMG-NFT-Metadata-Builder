@@ -57,8 +57,8 @@ export default async function OpenGraphImage() {
               built around the people who make it.
             </div>
           </div>
-          <div style={{ fontSize: 22, color: "#A8A196" }}>
-            Fully open source · 13+ chains · local and private
+          <div style={{ fontSize: 18, color: "#A8A196", whiteSpace: "nowrap" }}>
+            Original music · Genesis crew · Earthlings HQ (Closed Beta)
           </div>
         </div>
         <div

@@ -4,8 +4,8 @@ export const LANDING_DESCRIPTION =
   "Artists, fans and collectors making music together, with tools built around the people who make it.";
 
 export const DISCORD_URL = "https://discord.gg/earthlingsmusicgroup";
-export const GITHUB_URL =
-  "https://github.com/EarthlingsMusicGroup/EMG-NFT-Metadata-Builder";
+export const GITHUB_URL = "https://github.com/EarthlingsMusicGroup";
+export const HQ_URL = "/hq";
 export const SPACEBAR_URL = "https://www.spacebar.music";
 export const X_URL = "https://x.com/musicearthlings";
 export const INSTAGRAM_URL = "https://www.instagram.com/earthlingsmusic/";
@@ -100,40 +100,49 @@ export const PILLARS = [
   },
 ] as const;
 
-export const BUILDER_FEATURES = [
+export const HQ_HIGHLIGHTS = [
   {
-    title: "100% local & private.",
-    body: "Your projects stay in your browser.",
+    title: "Listen & Watch Together",
+    body: "Catch music, premieres, and sessions with the crew.",
   },
   {
-    title: "Drag & drop images.",
-    body: "JPG, PNG, GIF or WebP.",
+    title: "Explore the Rooms",
+    body: "Hang out across spaces built around the Earthlings universe and characters.",
   },
   {
-    title: "Batch edit.",
-    body: "Update names, descriptions and attributes in bulk.",
-  },
-  {
-    title: "Export anywhere.",
-    body: "JSON or ZIP, ready for your chain.",
+    title: "Opening in Waves",
+    body: "HQ is in invite-only closed beta right now. Jump into Discord to get on the list.",
   },
 ] as const;
 
-export const CHAIN_CHIPS = [
-  "Ethereum",
-  "Solana",
-  "Polygon",
-  "Base",
-  "Tezos",
-  "XRP",
-  "+7 more",
+export const HQ_ROOMS = [
+  {
+    name: "Lounge",
+    detail: "Drop in and listen",
+    swatch: "bg-[#F4A63A]",
+  },
+  {
+    name: "Theater",
+    detail: "Premieres and sessions",
+    swatch: "bg-[#E8552B]",
+  },
+  {
+    name: "Live BoomBox",
+    detail: "Music with the crew",
+    swatch: "bg-[#2BB3A8]",
+  },
+  {
+    name: "Crew Hangouts",
+    detail: "Rooms around the universe",
+    swatch: "bg-[#F4A63A]",
+  },
 ] as const;
 
 export const NAV_LINKS = [
   { href: "/#about", label: "About" },
   { href: "/#crew", label: "The Crew" },
   { href: "/collections", label: "Collections" },
-  { href: "/#builder", label: "Metadata Builder" },
+  { href: "/#hq", label: "Earthlings HQ" },
   { href: "/#community", label: "Community" },
 ] as const;
 

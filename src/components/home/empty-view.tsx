@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { BuilderStats } from "./builder-stats";
 import { EmptyState } from "./empty-state";
 import { FeaturesGrid } from "./features-grid";
 import { HeroSection } from "./hero-section";
@@ -33,6 +34,7 @@ export function EmptyView({ onImportProject }: EmptyViewProps) {
   return (
     <div className="max-w-4xl mx-auto flex flex-col gap-4">
       <HeroSection />
+      <BuilderStats />
       <EmptyState
         onImportClick={handleImportClick}
         fileInputRef={fileInputRef as React.RefObject<HTMLInputElement>}

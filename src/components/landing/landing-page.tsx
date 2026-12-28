@@ -1,14 +1,15 @@
 import { AfterlifeSection } from "@/components/landing/afterlife-section";
+import { HqPreview } from "@/components/landing/hq-preview";
 import { LandingFooter, SocialNav } from "@/components/landing/landing-footer";
 import { LandingNav } from "@/components/landing/landing-nav";
 import {
-  BUILDER_FEATURES,
-  CHAIN_CHIPS,
   CREW,
   DISCORD_URL,
   E_LOGO,
   GITHUB_URL,
   HERO_CARDS,
+  HQ_HIGHLIGHTS,
+  HQ_URL,
   PILLARS,
   SPACEBAR_LOGO,
   SPACEBAR_URL,
@@ -39,10 +40,12 @@ function PrimaryLink({
   href,
   children,
   external = false,
+  fullPage = false,
 }: {
   href: string;
   children: ReactNode;
   external?: boolean;
+  fullPage?: boolean;
 }) {
   const className =
     "inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-[#F4A63A] px-6 py-3.5 text-[15px] font-bold text-[#16120B] shadow-[0_10px_30px_rgba(244,166,58,0.35)] hover:bg-[#FFC15E] active:bg-[#E0942E] min-[900px]:w-auto";
@@ -51,6 +54,13 @@ function PrimaryLink({
       <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
         {children}
         <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    );
+  }
+  if (fullPage) {
+    return (
+      <a href={href} className={className}>
+        {children}
       </a>
     );
   }
@@ -118,34 +128,16 @@ export function LandingPage() {
                 built around the people who make it.
               </p>
               <div className="flex flex-col gap-3.5 min-[900px]:flex-row min-[900px]:flex-wrap">
-                <PrimaryLink href="/builder">
-                  Open the Metadata Builder
-                  <span aria-hidden>→</span>
+                <PrimaryLink href={HQ_URL} fullPage>
+                  Enter HQ
                 </PrimaryLink>
                 <GhostLink href={DISCORD_URL} external>
                   Join the Discord
                 </GhostLink>
               </div>
-              <ul className="mt-8 flex gap-5 text-[13px] text-[#C4BBAE] min-[900px]:mt-11 min-[900px]:gap-8">
-                <li>
-                  <span className="block font-display text-[22px] font-bold text-[#F5EFE6]">
-                    Fully
-                  </span>
-                  open source
-                </li>
-                <li>
-                  <span className="block font-display text-[22px] font-bold tabular-nums text-[#F5EFE6]">
-                    13+
-                  </span>
-                  chains supported
-                </li>
-                <li>
-                  <span className="block font-display text-[22px] font-bold tabular-nums text-[#F5EFE6]">
-                    100%
-                  </span>
-                  local &amp; private
-                </li>
-              </ul>
+              <p className="mt-4 text-[13px] leading-relaxed text-[#C4BBAE]">
+                Invite-only closed beta · Ask in Discord for access
+              </p>
             </div>
 
             <div className="relative h-[340px] min-[900px]:h-[600px]">
@@ -289,28 +281,28 @@ export function LandingPage() {
         <AfterlifeSection />
 
         <section
-          id="builder"
+          id="hq"
           className="scroll-mt-6 bg-[#121315] py-[62px] min-[900px]:py-24"
-          aria-labelledby="builder-title"
+          aria-labelledby="hq-title"
         >
           <div
             className={`${wrap} grid items-center gap-8 min-[900px]:grid-cols-[0.9fr_1.1fr] min-[900px]:gap-14`}
           >
-            <div data-beatbot="landing-builder">
-              <Eyebrow className="mb-3.5">For artists &amp; creators</Eyebrow>
+            <div data-beatbot="landing-hq">
+              <Eyebrow className="mb-3.5">EARTHLINGS HQ · INVITE-ONLY BETA</Eyebrow>
               <h2
-                id="builder-title"
+                id="hq-title"
                 className="mb-3.5 font-display text-[27px] font-bold leading-[1.15] min-[900px]:text-[38px]"
               >
-                The Earthlings Music{" "}
-                <span className="text-[#F4A63A]">Metadata Builder</span>
+                Step inside the world behind the music.
               </h2>
               <p className="text-[15.5px] leading-relaxed text-[#C4BBAE] min-[900px]:text-[17px]">
-                Create, edit and export metadata for your music on the chains
-                you release on. No accounts, no servers, no data collection.
+                An interactive home base for the Earthlings community — built
+                for listening, hanging out, and exploring what the crew is
+                making next.
               </p>
               <ul className="my-6 grid gap-3.5 min-[900px]:my-8">
-                {BUILDER_FEATURES.map((feature) => (
+                {HQ_HIGHLIGHTS.map((feature) => (
                   <li
                     key={feature.title}
                     className="flex items-start gap-3.5 text-[15.5px] text-[#E5DED2]"
@@ -328,50 +320,23 @@ export function LandingPage() {
                   </li>
                 ))}
               </ul>
-              <div className="flex flex-col gap-3.5 min-[900px]:flex-row min-[900px]:flex-wrap">
-                <PrimaryLink href="/builder">
-                  Create a Project
-                  <span aria-hidden>→</span>
+              <div className="flex flex-col gap-3.5 min-[900px]:flex-row min-[900px]:flex-wrap min-[900px]:items-center">
+                <PrimaryLink href={HQ_URL} fullPage>
+                  Enter HQ
                 </PrimaryLink>
-                <GhostLink href="/builder#how-it-works">
-                  See how it works
-                </GhostLink>
+                <a
+                  href={DISCORD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center text-[15px] font-bold text-[#F4A63A] hover:text-[#FFC15E] min-[900px]:justify-start"
+                >
+                  Get an invite in Discord →
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
               </div>
-              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Chains">
-                {CHAIN_CHIPS.map((chip) => (
-                  <li
-                    key={chip}
-                    className="rounded-md border border-[#2A2B30] bg-[#25262B] px-[11px] py-[5px] text-[11.5px] font-semibold text-[#CFC8BB]"
-                  >
-                    {chip}
-                  </li>
-                ))}
-              </ul>
             </div>
 
-            <div className="relative">
-              <div
-                aria-hidden
-                className="absolute -inset-10 bg-[radial-gradient(closest-side,rgba(244,166,58,0.28),transparent)]"
-              />
-              <div className="relative overflow-hidden rounded-[14px] border border-[#34353B] bg-[#0E0F11] shadow-[0_40px_80px_rgba(0,0,0,0.6)]">
-                <div className="flex h-9 items-center gap-[7px] bg-[#202126] px-3.5">
-                  <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#44464D]" />
-                  <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#44464D]" />
-                  <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#44464D]" />
-                  <span className="ml-3.5 flex h-[22px] flex-1 items-center rounded-md bg-[#14151A] pl-3 text-[11px] text-[#8D8A84]">
-                    earthlingsmusic.com/builder
-                  </span>
-                </div>
-                <img
-                  src="/landing/builder-fold.jpg"
-                  alt="The Metadata Builder, open in the browser"
-                  width={1280}
-                  height={800}
-                  className="block aspect-[16/10] w-full bg-[#141416] object-cover object-top"
-                />
-              </div>
-            </div>
+            <HqPreview />
           </div>
         </section>
 
@@ -390,7 +355,7 @@ export function LandingPage() {
                 Come hang with the Earthlings.
               </h2>
               <p className="text-[15.5px] leading-relaxed text-[#C4BBAE] min-[900px]:text-[17px]">
-                New music, hangouts and builder help happen in the community.
+                New music, hangouts and HQ invites happen in the community.
                 Jump in.
               </p>
             </div>
@@ -400,7 +365,7 @@ export function LandingPage() {
                 <h3 className="font-display text-xl font-bold">Earthlings Music Group</h3>
                 <p className="flex-1 text-[15px] leading-relaxed text-[#C3BDB1]">
                   Our home base. Meet the crew, hear new music first, share your
-                  work and get help with the Metadata Builder.
+                  work and ask for an HQ beta invite.
                 </p>
                 <a
                   href={DISCORD_URL}
@@ -414,10 +379,10 @@ export function LandingPage() {
               </li>
               <li className="flex flex-col gap-3 rounded-[20px] border border-[#2A2B30] bg-[#1C1D21] p-8">
                 <p className="text-xs tracking-[0.08em] text-[#F4A63A]">OPEN SOURCE</p>
-                <h3 className="font-display text-xl font-bold">Builder on GitHub</h3>
+                <h3 className="font-display text-xl font-bold">Open Source Tools</h3>
                 <p className="flex-1 text-[15px] leading-relaxed text-[#C3BDB1]">
-                  The Metadata Builder is open source. Read the code, report an
-                  issue, or contribute.
+                  Open tools from the Earthlings Music Group. Read the code,
+                  report an issue, or contribute.
                 </p>
                 <a
                   href={GITHUB_URL}
